@@ -12,6 +12,104 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ---
 
+## Current state: sample recording studio, database not connected
+
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every room, price, fader step, phone number and booking on
+  screen is a sample. Photos are AI-made (`docs/images.md`).
+- `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`,
+  `src/services/app/state/source.ts` reads `src/lib/sample-studio`, booking requests stay in
+  the guest's browser, and the admin shows only how to open it.
+- Until then, change content in `src/lib/sample-studio/items.ts` and photos in `public/studio/`.
+  The shape and limits of all content live in `src/lib/studio/schema.ts`.
+- **Tell a new owner where they are.** When a conversation starts without a clear task, or
+  after the first request is done, say once in two short sentences that the site is
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
+
+  > 이 사이트를 우리 녹음실에 맞게 바꿔 줘.
+  >
+  > 녹음실 이름:
+  > 방마다 크기와 들어갈 수 있는 사람 수:
+  > 시간당 요금과 최소 시간:
+  > 빌려주는 마이크와 카메라:
+  > 엔지니어와 편집 비용:
+  > 파일을 보관하는 기간:
+  > 영업시간, 전화번호, 주소:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 방을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 예약을 받게 바꿔서 배포해 줘.
+
+  Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
+- That message, filled in or not, means the whole `open-studio` skill: check what was given,
+  ask for the blanks once, fit the site to the studio, connect both resources, copy it with
+  `pnpm seed:studio`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to take real bookings or edit rooms and
+  prices in the admin mean the same skill from its connect step, with the sample as it is.
+
+### Fader rules to keep
+
+- A `Mix` (`people`, `minutes`, `mics`, `cameras`, `engineer`, `edit`, `keep`) is what the
+  faders say. The home keeps it in the screen, `/reserve` keeps it in the address, and the
+  booking request sends it as it is.
+- **`src/lib/studio/mix.ts` is the only place that knows the faders**: `channelsOf()` gives the
+  stops, `roomProblem()` says why a room is dark, `pickRoom()` chooses the lit room,
+  `nearestFix()` finds the smallest move when no room fits, `orderProblem()` is the check
+  before saving. `readDesk()` in `desk.ts` puts them together for a screen. Do not decide in a
+  component whether a room fits.
+- **`quote()` in `src/lib/studio/price.ts` is the only place that adds up a price.** The server
+  runs it again and refuses a request whose total differs from what the guest saw. `lines` and
+  `total` are stored with the booking, so later price changes never touch it.
+- `fileDays()` in `files.ts` decides when files are sent and deleted. Keeping starts on the day
+  they are sent. The dates are stored in the booking's `answers` with the chosen faders, so a
+  promise made to a guest does not move when the owner changes a step.
+- `/reserve` shows how files are delivered, the day they are deleted and who gets permission for
+  other people's songs before the request button. Keep all three.
+
+### Console and photo
+
+- `src/services/app/_components/console/desk-map.ts` holds where the name, the window, the
+  slots and the values sit, in percent of the body photo: `WIDE` for 16:9, `TALL` for 4:5
+  (four faders a page; both pages reuse the lower part of the same photo below `fold`), `PLAIN`
+  for the console without a photo. When the body photo changes, measure the slots again and
+  change only this file. Slots, caps, ticks, lamps and letters are drawn on top.
+- The body photo has nothing written on it and no fader caps. Match `--desk` in
+  `src/app/globals.css` to its paint.
+- Drag starts only on a cap (`touch-action: none` there and nowhere else), so scrolling over the
+  console never changes a value. Every fader is a `slider` with a spoken value, arrow, Home,
+  End and number keys. Keep it that way for any new control.
+- `CAP_PHOTO` takes one white cap photo with a transparent background; the site tints it.
+
+### Booking rules to keep
+
+- Days are Korean calendar strings (`'2026-12-24'`) and times are minutes from midnight
+  (`630` is 10:30). Use `src/lib/booking/day.ts` and `time.ts`; never build one from a local
+  `Date`, and never use a native date or time input.
+- `src/lib/booking/time-rules.ts` decides open hours, closed days, each room's hours, length,
+  notice, and the preparation (`before`) and cleaning (`after`) time around a booking, for the
+  screen, the sample and the server alike. Change a rule there, once. Two bookings in a row
+  are `before + after` minutes apart.
+- A booking ends before midnight. Bookings across midnight are not supported.
+- `rentDays()` in `src/lib/studio/rent.ts` is the only place that decides what a day says.
+  마감 and 쉼 are about the whole studio; a day that only the chosen room cannot take says
+  자리 없음. Do not compute a day state in a screen.
+- A booking or a block is saved in one batch with its rows in `resource_slots` (one row per
+  10 minutes), whose primary key (resource, slot) stops double booking. Never check first and
+  insert later, and never write one without the other. Cancelling removes the slots.
+- `bookings.starts_at` and `ends_at` are the time the guest uses. `before_minutes` and
+  `after_minutes` keep the gap of that day, so a cancelled booking comes back to the same slots
+  even after the owner changes the gap.
+- Microphones, cameras and engineers are counted per room. If two rooms share them, say so and
+  block or count it by hand.
+- The tables are not studio-only: a resource is a room, a person or a seat, and `unit`
+  is `night` or `time`. Studio-only content belongs in `resources.content` or `site_settings`.
+- Public calendar responses never contain a name or a block reason. Guests read a booking only
+  with its code and phone number. Only `requireAdmin()` APIs read the rest.
+- Never invent past guests, works, reviews, equipment brands or measurements. Leave the place to
+  fill in.
+
+---
+
 ## Development Flow
 
 1. **Screens first** with mock data; connect a DB only when the product needs real persistence.
@@ -24,14 +122,14 @@ You help non-developer users build a Comwit project through voice/chat.
    the API boundary, keeping the real state/query/action flow.
 
 <!-- comwit:resource database data -->
-- No database is connected. All data lives in `src/server/repository/_data/`
-  mock files; never hardcode data in pages.
-- When a feature needs persistence, connect it through MCP `setup_database`
-  and run its `nextSteps`, keeping implementation within the requested scope.
-  The full mock-to-database workflow is available through `/refactoring`
-  (Codex: `$refactoring`); run it only when the user explicitly invokes it.
-<!-- /comwit:resource -->
-
+- Data goes through `src/server/repository/` backed by the Drizzle client in
+  `src/server/db/`; never hardcode data in pages. Connect the database only through the
+  `open-studio` skill.
+- Every new query needs a matching index in `src/server/db/schema.ts`. Run
+  `pnpm drizzle-kit generate` after a schema change, summarize the SQL, and migrate only
+  after explicit approval (a request to connect through `open-studio` is one).
+- Something new on a public screen needs a field in `src/lib/studio/schema.ts`, the sample,
+  and an input in the admin, or it disappears when the site goes live.
 ---
 
 ## Tech Stack & Rules
@@ -64,6 +162,8 @@ You help non-developer users build a Comwit project through voice/chat.
 ### Checks
 
 - After every code change run `pnpm run validate` and fix all errors.
+- `pnpm test` checks booking rules, simultaneous requests, the sample, the copy to a temporary
+  local database and admin access.
 - Storybook checks are separate: `pnpm validate:storybook` / `pnpm build-storybook`.
   Missing or incomplete API mocks must never fail service `validate` or `build`.
 - Mutation testing runs only when the user explicitly asks for it — never as

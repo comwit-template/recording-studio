@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름과 색을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/covered-by-your-grace/latin-400.css" />
+<style>
+  :root { --canvas-raised: #f8f7f2; --desk-line: #c4c0b2; --glass: #1b1a17; }
+  .tape { background: linear-gradient(rgb(255 255 255 / 0.5), transparent 12% 90%, rgb(33 31 27 / 0.05)), var(--canvas-raised); clip-path: polygon(calc(var(--tear) * 0.7) 0, calc(100% - var(--tear) * 0.4) 0, 100% 9%, calc(100% - var(--tear) * 0.7) 21%, calc(100% - var(--tear) * 0.2) 34%, calc(100% - var(--tear)) 47%, calc(100% - var(--tear) * 0.4) 60%, calc(100% - var(--tear) * 0.8) 74%, 100% 88%, calc(100% - var(--tear) * 0.5) 100%, var(--tear) 100%, calc(var(--tear) * 0.3) 90%, calc(var(--tear) * 0.9) 78%, 0 65%, calc(var(--tear) * 0.6) 52%, calc(var(--tear) * 0.1) 39%, calc(var(--tear) * 0.8) 26%, calc(var(--tear) * 0.2) 13%); }
+  .groove { background: linear-gradient(to right, #0f0e0c, #2f2c26 55%, #171613); box-shadow: 0 0 0 2px var(--desk-line), 2px 2px 0 2px rgb(255 255 255 / 0.65); border-radius: 99px; }
+  .cap { background: linear-gradient(to bottom, transparent 47.5%, #fbfaf5 47.5% 52.5%, transparent 52.5%), linear-gradient(to bottom, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.12) 7%, transparent 20%, rgb(0 0 0 / 0.2) 44%, rgb(255 255 255 / 0.22) 56%, transparent 80%, rgb(0 0 0 / 0.26)), linear-gradient(to right, rgb(0 0 0 / 0.22), transparent 14% 86%, rgb(0 0 0 / 0.22)), var(--cap); }
+  body { position: relative; width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #e4e1d7; color: #211f1b; }
+  img { position: absolute; inset: 0; width: 1200px; height: 675px; }
+  h1 { position: absolute; top: 34px; left: 48px; margin: 0; padding: 14px 46px 2px; font: 400 150px/0.98 "Covered By Your Grace"; transform: rotate(-1deg); filter: drop-shadow(0 4px 6px rgb(33 31 27 / 0.22)); }
+  h1 .tape { --tear: 13px; position: absolute; inset: 0; }
+  h1 b { position: relative; font-weight: 400; }
+  .groove { position: absolute; top: 236px; bottom: -40px; width: 18px; transform: translateX(-50%); }
+  .cap { position: absolute; width: 78px; height: 136px; border-radius: 9px; transform: translateX(-50%); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 4px 22px 28px -4px rgb(33 31 27 / 0.45); }
+</style>
+<img src="../../public/console/body-wide.webp" alt="" />
+<h1><span class="tape"></span><b>CLEAN TAKE</b></h1>
+  <div class="groove" style="left: 12%"></div>
+  <div class="cap" style="left: 12%; top: 314px; --cap: #e8692f"></div>
+  <div class="groove" style="left: 26.5%"></div>
+  <div class="cap" style="left: 26.5%; top: 410px; --cap: #e8692f"></div>
+  <div class="groove" style="left: 41%"></div>
+  <div class="cap" style="left: 41%; top: 278px; --cap: #1c7f7a"></div>
+  <div class="groove" style="left: 55.5%"></div>
+  <div class="cap" style="left: 55.5%; top: 368px; --cap: #1c7f7a"></div>
+  <div class="groove" style="left: 70%"></div>
+  <div class="cap" style="left: 70%; top: 434px; --cap: #8b887e"></div>
+  <div class="groove" style="left: 86%"></div>
+  <div class="cap" style="left: 86%; top: 344px; --cap: #2b2924"></div>

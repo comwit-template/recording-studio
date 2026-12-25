@@ -2,18 +2,79 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 클린테이크 테마. 우윳빛 옛 콘솔의 금속에 주황과 청록 손잡이만 색으로 쓴다.
+   아래 값을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #edebe4; /* 우윳빛 칠 */
+  --canvas-raised: #f8f7f2; /* 흰 테이프 */
+  --canvas-overlay: #f8f7f2;
+  --surface-subtle: #e3e0d7;
+  --fill: #dbd8ce;
+  --fill-strong: #cdc9bd;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #211f1b; /* 유성펜 */
+  --ink-soft: #46433b;
+  --ink-muted: #625f55;
+  --ink-subtle: #87836f;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #d3cfc3;
+  --line-strong: #a9a597;
+
+  --brand: #211f1b;
+  --brand-strong: #3b3832;
+  --brand-ink: #211f1b;
+  --brand-surface: #e3e0d7;
+
+  /* 콘솔. 몸체 사진을 바꾸면 --desk 를 사진의 칠 색에 맞춘다. */
+  --desk: #e4e1d7;
+  --desk-line: #c4c0b2;
+  --glass: #1b1a17; /* 창과 홈 */
+  --lamp: #ffb27a;
+  --cap-orange: #e8692f;
+  --cap-teal: #1c7f7a;
+  --cap-grey: #8b887e;
+  --cap-master: #2b2924;
+
+  --display-font: var(--font-sans);
+  --text-scale: 1.04;
+  --radius: 4px;
+  --card-radius: 6px;
+  --pill-radius: 4px;
+}
+
+@theme inline {
+  /* 콘솔에 새긴 숫자 */
+  --font-num: "Barlow", var(--font-sans);
+  /* 테이프에 유성펜으로 쓴 글씨. 한글은 붓펜 글씨로 넘어간다. */
+  --font-pen: "Covered By Your Grace", "Nanum Pen Script", var(--font-sans);
+  --color-desk: var(--desk);
+  --color-desk-line: var(--desk-line);
+  --color-glass: var(--glass);
+  --color-lamp: var(--lamp);
+  --color-orange: var(--cap-orange);
+  --color-teal: var(--cap-teal);
+}
+
+/* 콘솔을 가로로 놓는 화면. 좁은 화면은 손잡이를 네 개씩 넘긴다. max-desk 는 그 반대다. */
+@custom-variant max-desk {
+  @media not all and (min-width: 900px) {
+    @media not all and (min-width: 640px) and (orientation: landscape) {
+      @slot;
+    }
+  }
+}
+@custom-variant desk {
+  @media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
+    @slot;
+  }
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +84,84 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .num {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+  }
+  /* 흰 테이프. 손으로 뜯은 양 끝만 고르지 않다. --tear 는 뜯긴 깊이 */
+  .tape {
+    --tear: 5px;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.5), transparent 12% 90%, rgb(33 31 27 / 0.05)), var(--canvas-raised);
+    clip-path: polygon(calc(var(--tear) * 0.7) 0, calc(100% - var(--tear) * 0.4) 0, 100% 9%, calc(100% - var(--tear) * 0.7) 21%, calc(100% - var(--tear) * 0.2) 34%, calc(100% - var(--tear)) 47%, calc(100% - var(--tear) * 0.4) 60%, calc(100% - var(--tear) * 0.8) 74%, 100% 88%, calc(100% - var(--tear) * 0.5) 100%, var(--tear) 100%, calc(var(--tear) * 0.3) 90%, calc(var(--tear) * 0.9) 78%, 0 65%, calc(var(--tear) * 0.6) 52%, calc(var(--tear) * 0.1) 39%, calc(var(--tear) * 0.8) 26%, calc(var(--tear) * 0.2) 13%);
+  }
+  .pen {
+    font-family: var(--font-pen);
+    font-weight: 400;
+  }
+  /* 손잡이 뚜껑. 가운데 흰 금이 지금 값이다. */
+  .cap {
+    background:
+      linear-gradient(to bottom, transparent 47.5%, #fbfaf5 47.5% 52.5%, transparent 52.5%),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.12) 7%, transparent 20%, rgb(0 0 0 / 0.2) 44%, rgb(255 255 255 / 0.22) 56%, transparent 80%, rgb(0 0 0 / 0.26)),
+      linear-gradient(to right, rgb(0 0 0 / 0.22), transparent 14% 86%, rgb(0 0 0 / 0.22)),
+      var(--cap);
+    box-shadow:
+      0 0 0 0.5px rgb(0 0 0 / 0.35),
+      0.12em 0.7em 0.9em -0.1em rgb(33 31 27 / 0.42),
+      0 0.15em 0.25em rgb(33 31 27 / 0.35);
+  }
+  .groove {
+    background: linear-gradient(to right, #0f0e0c, #2f2c26 55%, #171613);
+    box-shadow:
+      0 0 0 1.5px var(--desk-line),
+      1px 1px 0 1.5px rgb(255 255 255 / 0.65);
+  }
+  .glass {
+    background: var(--glass);
+    box-shadow:
+      inset 0 0.25em 0.7em rgb(0 0 0 / 0.75),
+      0 0 0 1.5px var(--desk-line),
+      1px 1.5px 0 1.5px rgb(255 255 255 / 0.6);
+  }
+  /* 처음 열면 손잡이가 바닥에서 제자리로 올라온다. --rise 는 올라온 길이 */
+  .motor {
+    animation: motor 1.1s cubic-bezier(0.3, 0.9, 0.25, 1) backwards;
+  }
+  .rise {
+    animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise,
+    .motor {
+      animation-duration: 1ms;
+      animation-delay: 0ms !important;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes motor {
+  from {
+    top: var(--floor);
   }
 }
