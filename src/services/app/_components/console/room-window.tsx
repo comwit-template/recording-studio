@@ -18,7 +18,7 @@ export const openingText = (opening: Opening | null, calendar: RentCalendar | nu
 export function RoomWindow({ control, calendar, className, style }: { control: DeskControl; calendar: RentCalendar | null; className?: string; style?: React.CSSProperties }) {
   const { lights, room: chosen } = control.desk
   return (
-    <div role="group" aria-label="들어갈 수 있는 방" style={style} className={cn('glass flex items-stretch rounded-[0.5em] text-[#f4efe4]', className)}>
+    <div role="group" aria-label="들어갈 수 있는 방" style={style} className={cn('desk-window flex items-stretch rounded-[0.5em] text-[#f4efe4]', className)}>
       {lights.map((light) => <RoomLamp key={light.room.id} light={light} on={light.room.id === chosen?.id} calendar={calendar} onChoose={() => control.choose(light.room)} />)}
     </div>
   )

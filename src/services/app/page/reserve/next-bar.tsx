@@ -9,7 +9,9 @@ export type BarProps = { step: Step; ready: boolean; busy: boolean; draft: Draft
 
 const NEXT: Record<Step, string> = { mix: '날짜 고르기', time: '예약자 적기', person: '확인하기', confirm: '예약 신청' }
 
-export function NextButton({ step, ready, busy, onNext }: BarProps) {
+/** 맞는 방이 없으면 다음 대신 손잡이를 맞춰 주는 단추가 된다. */
+export function NextButton({ step, ready, busy, draft, onNext }: BarProps) {
+  if (!draft.room) return <Button type="button" className="h-13 w-full text-body font-semibold" onClick={draft.control.repair}>맞춰 주기</Button>
   return (
     <Button type="button" className="h-13 w-full bg-orange text-body font-semibold text-foreground hover:bg-[#f47b42]" disabled={!ready || busy} onClick={onNext}>
       {busy ? '보내는 중…' : NEXT[step]}

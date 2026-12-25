@@ -131,6 +131,7 @@ export function CapFace() {
   return (
     <span aria-hidden="true" className="absolute inset-0 drop-shadow-[0.1em_0.45em_0.4em_rgb(33_31_27/0.45)]">
       <span style={{ background: `${mask}, var(--cap)`, backgroundBlendMode: 'multiply', mask }} className="absolute inset-0" />
+      <span className="absolute inset-x-[2%] top-1/2 h-[4.5%] -translate-y-1/2 bg-[#fbfaf5]" />
     </span>
   )
 }
@@ -151,7 +152,7 @@ export function Lamps({ at, tone, delay = 0 }: { at: number; tone: keyof typeof 
     <span aria-hidden="true" className="absolute -inset-y-[0.2em] left-[calc(58%+1.75em)] flex flex-col-reverse justify-between">
       {Array.from({ length: LAMPS }, (_, lamp) => {
         const on = at > 0 && lamp / (LAMPS - 1) <= at + 0.001
-        return <span key={lamp} data-on={on} style={{ '--cap': tone === 'teal' ? TONE.teal : TONE.orange, transitionDelay: `${delay / 4 + lamp * 22}ms` } as React.CSSProperties} className={cn('block size-[0.42em] rounded-full transition-colors duration-300', on ? 'bg-(--cap) shadow-[0_0_0.5em_var(--cap)]' : 'bg-desk-line')} />
+        return <span key={lamp} data-on={on} style={{ '--cap': tone === 'teal' ? TONE.teal : TONE.orange, transitionDelay: `${delay / 4 + lamp * 22}ms` } as React.CSSProperties} className={cn('block size-[0.42em] rounded-full transition-colors duration-300', on ? 'bg-(--cap) shadow-[0_0_0.5em_var(--cap)]' : 'bg-[color-mix(in_srgb,var(--desk-line),#000_10%)]')} />
       })}
     </span>
   )

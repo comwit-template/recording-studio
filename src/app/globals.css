@@ -28,7 +28,7 @@
   /* 콘솔. 몸체 사진을 바꾸면 --desk 를 사진의 칠 색에 맞춘다. */
   --desk: #e4e1d7;
   --desk-line: #c4c0b2;
-  --glass: #1b1a17; /* 창과 홈 */
+  --window: #1b1a17; /* 창 */
   --lamp: #ffb27a;
   --cap-orange: #e8692f;
   --cap-teal: #1c7f7a;
@@ -49,7 +49,6 @@
   --font-pen: "Covered By Your Grace", "Nanum Pen Script", var(--font-sans);
   --color-desk: var(--desk);
   --color-desk-line: var(--desk-line);
-  --color-glass: var(--glass);
   --color-lamp: var(--lamp);
   --color-orange: var(--cap-orange);
   --color-teal: var(--cap-teal);
@@ -126,8 +125,8 @@
       0 0 0 1.5px var(--desk-line),
       1px 1px 0 1.5px rgb(255 255 255 / 0.65);
   }
-  .glass {
-    background: var(--glass);
+  .desk-window {
+    background: var(--window);
     box-shadow:
       inset 0 0.25em 0.7em rgb(0 0 0 / 0.75),
       0 0 0 1.5px var(--desk-line),
@@ -145,6 +144,7 @@
     .motor {
       animation-duration: 1ms;
       animation-delay: 0ms !important;
+      transition-duration: 1ms !important;
     }
   }
 }

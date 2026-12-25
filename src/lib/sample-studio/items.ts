@@ -105,7 +105,7 @@ export const rooms: (RoomInput & { slug: string })[] = [
     price: 25000, weekendPrice: 30000, basePeople: 1, maxPeople: 2, extraPrice: 5000, minMinutes: 60, maxMinutes: 480,
     includedMics: 1, maxMics: 2, maxCameras: 0,
     photos: cuts('talk'),
-    specs: [{ name: '앉는 자리', value: '책상 하나, 의자 둘' }, { name: '유리창', value: '엔지니어 쪽으로 하나' }],
+    specs: [{ name: '앉는 자리', value: '한 자리. 의자를 하나 더 놓을 수 있어요' }, { name: '유리창', value: '엔지니어 쪽으로 하나' }],
     included: ['큰 마이크 1대', '헤드폰', '원고 받침', '무선 인터넷'],
     week, active: true,
   },

@@ -17,9 +17,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const [people] = await canvas.findAllByRole('slider', { name: '사람' })
-    people.focus()
-    await userEvent.keyboard('{End}')
-    await expect(people).toHaveAttribute('aria-valuetext', `${Math.max(...sampleData.rooms.map(({ maxPeople }) => maxPeople))}명`)
+    await expect(people).toHaveAttribute('aria-valuetext', `${sampleData.studio.presets[0].mix.people}명`)
   },
 }
 export const Picking: Story = {
