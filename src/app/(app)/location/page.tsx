@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PageBones } from "@/services/app/_components";
 import Location from "@/services/app/page/location";
 
-export const metadata = buildMetadata({ title: "오시는 길", description: "지하철과 차로 오는 길, 들어오는 문, 녹음하기 전에 볼 안내예요.", path: "/location" });
+export const metadata = buildMetadata({ title: "오시는 길", description: "녹음실 위치와 주차, 운영 시간, 입장 안내를 확인하세요.", path: "/location" });
 
 export default function Page() {
   return (

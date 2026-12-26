@@ -7,7 +7,7 @@ import { controlOf } from '@/services/app/_components'
 
 export const STEPS = ['mix', 'time', 'person', 'confirm'] as const
 export type Step = (typeof STEPS)[number]
-export const STEP_NAMES: Record<Step, string> = { mix: '맞추기', time: '날짜와 시각', person: '예약자', confirm: '확인' }
+export const STEP_NAMES: Record<Step, string> = { mix: '옵션', time: '날짜·시간', person: '예약자', confirm: '확인' }
 
 type Change = { room?: string | null; day?: Day | null; at?: Minute | null; step?: Step } & Partial<Record<string, string | number | null>>
 

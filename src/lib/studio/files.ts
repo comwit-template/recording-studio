@@ -15,7 +15,7 @@ export function fileDays({ channels }: Studio, mix: Pick<Mix, 'edit' | 'keep'>, 
 export function fileRows(studio: Studio, mix: Pick<Mix, 'edit' | 'keep'>, record: Day): Booking['answers'] {
   const { send, until, erase } = fileDays(studio, mix, record)
   return [
-    { label: '파일 보내는 날', value: dayLabel(send) },
-    { label: '파일 보관', value: `${dayLabel(until)}까지, ${dayLabel(erase)}에 지워요` },
+    { label: '파일 발송일', value: dayLabel(send) },
+    { label: '파일 보관', value: `${dayLabel(until)}까지, ${dayLabel(erase)} 삭제` },
   ]
 }

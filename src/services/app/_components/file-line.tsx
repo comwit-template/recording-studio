@@ -1,14 +1,14 @@
-import { daysBetween, shortDay, WEEKDAYS, weekday, type Day } from '@/lib/booking'
+import { shortDay, WEEKDAYS, weekday, type Day } from '@/lib/booking'
 import type { FileDays } from '@/lib/studio'
 import { cn } from '@/lib/utils'
 
-/** 녹음한 날부터 지우는 날까지를 한 줄에 놓는다. 색이 있는 동안 내려받을 수 있다. */
+/** 녹음한 날부터 파일 삭제일까지를 한 줄에 놓는다. 색이 있는 동안 내려받을 수 있다. */
 export function FileLine({ days, className }: { days: FileDays; className?: string }) {
   const { record, send, until, erase } = days
   const marks: { name: string; day: Day; note: string }[] = [
-    { name: '녹음하는 날', day: record, note: '' },
-    { name: '파일을 보내는 날', day: send, note: '내려받는 주소를 문자로 보내요' },
-    { name: '지우는 날', day: erase, note: `${shortDay(until)}까지 ${daysBetween(send, until)}일 동안 받을 수 있어요` },
+    { name: '녹음일', day: record, note: '' },
+    { name: '파일 발송일', day: send, note: '다운로드 링크 문자 발송' },
+    { name: '파일 삭제일', day: erase, note: `${shortDay(until)}까지 다운로드 가능` },
   ]
   return (
     <ol className={cn('grid sm:grid-cols-[1fr_2.4fr_1.1fr]', className)}>

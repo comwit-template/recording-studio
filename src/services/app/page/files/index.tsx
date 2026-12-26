@@ -36,11 +36,11 @@ function Files({ view: { studio } }: { view: StudioView }) {
       <p aria-live="polite" className="mt-8 text-body text-pretty text-soft-foreground">{stepOf(channels.edit, edit).text} {stepOf(channels.keep, keep).text}</p>
       <div className="grid gap-14 pt-20 md:grid-cols-12 md:gap-10 md:pt-32">
         <section className="md:col-span-7">
-          <h2 className={sectionTitle}>받기 전에</h2>
+          <h2 className={sectionTitle}>원본 수령과 파일 관리</h2>
           <Rows wide className="mt-6" rows={files.guides.map(({ title, text }) => ({ name: title, value: text }))} />
         </section>
         <section className="md:col-span-4 md:col-start-9">
-          <h2 className={sectionTitle}>남의 노래를 부른다면</h2>
+          <h2 className={sectionTitle}>노래·글을 녹음해 공개할 때</h2>
           <p className="mt-6 border-t border-foreground pt-4 text-body text-pretty text-soft-foreground">{files.rights}</p>
         </section>
       </div>

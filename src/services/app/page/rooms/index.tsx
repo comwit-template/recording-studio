@@ -16,7 +16,7 @@ export default function Rooms() {
   const most = { people: Math.max(...rooms.map(({ maxPeople }) => maxPeople)), mics: Math.max(...rooms.map(({ maxMics }) => maxMics)), cameras: Math.max(...rooms.map(({ maxCameras }) => maxCameras)) }
   return (
     <div className={cn(container, 'pt-8 pb-24 md:pt-14 md:pb-36')}>
-      <h1 className={pageTitle}>방</h1>
+      <h1 className={pageTitle}>녹음실 비교</h1>
       <div className="mt-8 space-y-24 md:mt-12 md:space-y-40">
         {rooms.map((room, index) => <RoomSection key={room.id} studio={info} room={room} most={most} first={index === 0} />)}
       </div>
@@ -28,13 +28,13 @@ function RoomSection({ studio, room, most, first }: { studio: Studio; room: Room
   const [main, ...rest] = room.photos
   const range = openRange(studio)
   const rows = [
-    { name: '평일 한 시간', value: won(room.price) },
-    { name: '주말 한 시간', value: won(room.weekendPrice) },
-    ...(room.extraPrice ? [{ name: `${room.basePeople}명을 넘으면`, value: `한 사람 한 시간에 ${won(room.extraPrice)}` }] : []),
-    { name: '빌리는 시간', value: `${lengthLabel(room.minMinutes)}부터 ${lengthLabel(room.maxMinutes)}까지` },
-    { name: '여는 때', value: `${workDays(studio, room.week)}, ${clock(range.from)} – ${clock(range.to)}` },
+    { name: '평일 1시간', value: won(room.price) },
+    { name: '주말 1시간', value: won(room.weekendPrice) },
+    ...(room.extraPrice ? [{ name: `${room.basePeople}명 초과 시`, value: `1인 1시간당 ${won(room.extraPrice)}` }] : []),
+    { name: '이용 시간', value: `${lengthLabel(room.minMinutes)}부터 ${lengthLabel(room.maxMinutes)}까지` },
+    { name: '운영 시간', value: `${workDays(studio, room.week)}, ${clock(range.from)} – ${clock(range.to)}` },
     ...room.specs,
-    ...(room.included.length ? [{ name: '들어 있는 것', value: room.included.join(', ') }] : []),
+    ...(room.included.length ? [{ name: '기본 제공', value: room.included.join(', ') }] : []),
   ]
   return (
     <section id={room.slug} aria-label={room.name} className="scroll-mt-24">
@@ -52,11 +52,11 @@ function RoomSection({ studio, room, most, first }: { studio: Studio; room: Room
           <p className="mt-2 text-title-md">{room.line}</p>
           <p className="mt-5 max-w-md text-body text-pretty text-soft-foreground">{room.text}</p>
           <dl className="mt-8 grid max-w-md gap-3">
-            <Level name="사람" value={room.maxPeople} most={most.people} text={`${room.maxPeople}명까지`} tone="bg-orange" />
+            <Level name="인원" value={room.maxPeople} most={most.people} text={`${room.maxPeople}명까지`} tone="bg-orange" />
             <Level name="마이크" value={room.maxMics} most={most.mics} text={`${room.maxMics}대까지`} tone="bg-teal" />
-            <Level name="카메라" value={room.maxCameras} most={most.cameras} text={room.maxCameras ? `${room.maxCameras}대까지` : '세우지 않아요'} tone="bg-teal" />
+            <Level name="카메라" value={room.maxCameras} most={most.cameras} text={room.maxCameras ? `${room.maxCameras}대까지` : '이용 불가'} tone="bg-teal" />
           </dl>
-          <Button asChild className={cn(bigButton, 'mt-9')}><Link href={`/reserve?room=${room.slug}`}>{room.name} 예약</Link></Button>
+          <Button asChild className={cn(bigButton, 'mt-9')}><Link href={`/reserve?room=${room.slug}`}>{room.name} 옵션 선택</Link></Button>
         </div>
         <Rows rows={rows} className="self-start md:col-span-6 md:col-start-7" />
       </div>

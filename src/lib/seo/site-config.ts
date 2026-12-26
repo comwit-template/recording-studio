@@ -4,7 +4,7 @@ export const siteConfig = {
   /** 로고 글자. 관리자와 없는 화면에서 쓴다. 사이트의 이름은 녹음실 정보를 따른다. */
   wordmark: "CLEAN TAKE",
   title: "클린테이크 CLEAN TAKE | 시간으로 빌리는 녹음실",
-  description: "팟캐스트, 오디오북, 노래를 녹음하는 작은 녹음실. 콘솔 손잡이로 사람과 시간, 마이크를 맞추면 들어갈 수 있는 방과 총액이 바로 나와요.",
+  description: "팟캐스트, 오디오북, 보컬 녹음에 맞는 방을 찾고 장비와 편집을 포함한 예상 요금과 예약 가능한 시간을 확인하세요.",
   /** 1200×630, public/og.png */
   ogImage: "/og.png",
   locale: "ko_KR",

@@ -107,7 +107,7 @@ describe('견본 예약', () => {
     const input = { roomId: room.id, day, start, mix, total, name: '김결', phone: '01000000000', memo: '', answers, agreed: true as const }
     const made = await sampleBooking.create(input)
     expect(made).toMatchObject({ roomName: room.name, status: 'requested', phone: '010-0000-0000', minutes: mix.minutes, people: mix.people, total })
-    expect(made.answers.map(({ label }) => label)).toEqual(['마이크', '카메라', '엔지니어', '편집', '파일 보내는 날', '파일 보관', '무엇을 녹음하세요?'])
+    expect(made.answers.map(({ label }) => label)).toEqual(['마이크', '카메라', '엔지니어', '편집', '파일 발송일', '파일 보관', '무엇을 녹음하세요?'])
     await expect(sampleBooking.create(input)).rejects.toThrow('방금 찬')
     const sheet = sheetOf(await sampleBooking.calendar(), room, day)!
     const [from, to] = occupiedSpan(start, mix.minutes, info.booking)

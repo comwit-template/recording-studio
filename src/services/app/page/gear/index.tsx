@@ -13,7 +13,7 @@ export default function GearPage() {
   return (
     <div className={cn(container, 'pt-8 pb-24 md:pt-14 md:pb-36')}>
       <h1 className={pageTitle}>장비</h1>
-      <p className="mt-3 text-body text-pretty text-soft-foreground">방에 켜 둔 채로 기다려요. 직접 가져오신 마이크도 꽂아 드려요.</p>
+      <p className="mt-3 text-body text-pretty text-soft-foreground">기본 마이크와 헤드폰은 대관료에 포함합니다. 개인 마이크를 가져오시면 연결해 드립니다.</p>
       <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 md:grid-cols-6 md:gap-y-16">
         {gear.map(({ id, name, model, text, image }, index) => (
           <li key={id} className={index % 5 < 2 ? 'md:col-span-3' : 'md:col-span-2'}>
@@ -26,14 +26,14 @@ export default function GearPage() {
       </ul>
       <section className="grid gap-8 pt-24 md:grid-cols-12 md:pt-36">
         <div className="md:col-span-5">
-          <h2 className={sectionTitle}>방마다 들어 있는 마이크</h2>
+          <h2 className={sectionTitle}>녹음실별 기본 마이크</h2>
           <p className="mt-3 text-body text-pretty text-soft-foreground">{channels.mic.text}</p>
-          <Link href="/" className={cn(textLink, 'mt-2')}>손잡이로 맞춰 보기</Link>
+          <Link href="/" className={cn(textLink, 'mt-2')}>장비별 총액 계산</Link>
         </div>
         <Rows className="md:col-span-6 md:col-start-7" rows={[
           ...rooms.map((room) => ({ name: room.name, value: `${room.includedMics}대, 최대 ${room.maxMics}대` })),
-          { name: '마이크 한 대 더', value: won(channels.mic.price) },
-          { name: '카메라 한 대', value: won(channels.camera.price) },
+          { name: '추가 마이크 1대', value: won(channels.mic.price) },
+          { name: '카메라 1대', value: won(channels.camera.price) },
         ]} />
       </section>
     </div>

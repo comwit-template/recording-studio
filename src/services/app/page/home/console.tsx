@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { lengthLabel } from '@/lib/booking'
-import { won, type RentCalendar, type StudioView } from '@/lib/studio'
+import { splitQuote, won, type Quote, type RentCalendar, type StudioView } from '@/lib/studio'
 import { Button } from '@/lib/components/ui/button'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
@@ -39,9 +39,9 @@ function useCount(value: number) {
 export function Console(props: Props) {
   const { view: { studio }, control: { desk } } = props
   const scale = useScale(props.view)
-  const said = desk.room && desk.price ? `${desk.room.name}, 총액 ${won(desk.price.total)}` : '지금 맞춘 대로 들어갈 수 있는 방이 없어요.'
+  const said = desk.room && desk.price ? `${desk.room.name}, 총액 ${won(desk.price.total)}` : '조건에 맞는 방이 없습니다.'
   return (
-    <section aria-label="손잡이로 맞추기" className="bg-desk">
+    <section aria-label="녹음실과 요금 선택" className="bg-desk">
       <h1 className="sr-only">{studio.name} {studio.koreanName}. {studio.hero.title}</h1>
       <p className="sr-only">{studio.hero.text}</p>
       <p aria-live="polite" className="sr-only">{said}</p>
@@ -67,16 +67,28 @@ function WideDesk({ view: { studio }, control, calendar, scale }: Props & { scal
   )
 }
 
+function Cost({ price }: { price: Quote }) {
+  const { rent, extras } = splitQuote(price)
+  return (
+    <dl className="num grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-[1.05em] text-soft-foreground max-desk:text-[0.8125rem]">
+      <dt>대관료</dt><dd className="text-right">{won(rent)}</dd>
+      <dt>추가 요금</dt><dd className="text-right">{won(extras)}</dd>
+    </dl>
+  )
+}
+
 function Side({ control, calendar }: Pick<Props, 'control' | 'calendar'>) {
   const { desk } = control
   const shown = useCount(desk.price?.total ?? 0)
   if (!desk.room) return <Repair control={control} tall />
   return (
     <>
-      <p aria-hidden="true" className="num text-[2.35em] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap">{won(shown)}</p>
-      <p className="mt-[1em] text-[1.1em] leading-snug font-medium">{desk.room.name}</p>
-      <p className="num mt-[0.25em] text-[1.1em] leading-snug text-soft-foreground">{openingText(desk.opening, calendar)}<br />{lengthLabel(desk.mix.minutes)}</p>
-      <Link href={reserveHref(desk)} className={cn(orange, 'mt-auto h-[max(2.75rem,3.6em)] text-[1.15em]')}>이대로 예약</Link>
+      <p className="mb-[0.3em] text-[1.05em] font-medium">예상 총액</p>
+      <p aria-hidden="true" className="num mb-[0.45em] text-[2.35em] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap">{won(shown)}</p>
+      {desk.price ? <Cost price={desk.price} /> : null}
+      <p className="mt-[1em] text-[1.1em] leading-snug font-medium">{desk.room.name} · {lengthLabel(desk.mix.minutes)}</p>
+      <p className="num mt-[0.25em] text-[1.05em] leading-snug text-soft-foreground">{openingText(desk.opening, calendar) ?? (calendar ? '예약 가능 시간 없음' : null)}</p>
+      <Link href={reserveHref(desk)} className={cn(orange, 'mt-auto h-[max(2.75rem,3.6em)] text-[1.15em]')}>날짜·시간 선택</Link>
     </>
   )
 }
@@ -88,8 +100,8 @@ function Repair({ control, tall }: { control: DeskControl; tall?: boolean }) {
   const names = channels.filter(({ key }) => fix.keys.includes(key)).map(({ label }) => label)
   return (
     <div className={cn('flex', tall ? 'h-full flex-col' : 'min-w-0 flex-1 items-center gap-4')}>
-      <p className={cn('text-pretty', tall ? 'text-[1.15em] leading-snug font-medium' : 'min-w-0 flex-1 text-body-sm')}>다 들어가는 방이 없어요.{tall ? <span className="mt-[0.4em] block font-normal text-soft-foreground">{names.join(', ')}만 옮기면 {fix.room.name}에 불이 켜져요.</span> : <span className="block text-muted-foreground">{names.join(', ')}만 옮기면 돼요.</span>}</p>
-      <Button type="button" variant="plain" size="none" onClick={control.repair} className={cn('rounded-control bg-foreground font-semibold text-background', tall ? 'mt-auto h-[max(2.75rem,3.6em)] w-full text-[1.1em]' : 'h-12 px-5 text-body')}>맞춰 주기</Button>
+      <p className={cn('text-pretty', tall ? 'text-[1.15em] leading-snug font-medium' : 'min-w-0 flex-1 text-body-sm')}>조건에 맞는 방이 없습니다.{tall ? <span className="mt-[0.4em] block font-normal text-soft-foreground">{names.join(', ')} 조정 시 {fix.room.name} 이용 가능</span> : <span className="block text-muted-foreground">{names.join(', ')} 조정 필요</span>}</p>
+      <Button type="button" variant="plain" size="none" onClick={control.repair} className={cn('rounded-control bg-foreground font-semibold text-background', tall ? 'mt-auto h-[max(2.75rem,3.6em)] w-full text-[1.1em]' : 'h-12 px-5 text-body')}>조건 조정</Button>
     </div>
   )
 }
@@ -98,7 +110,7 @@ function Repair({ control, tall }: { control: DeskControl; tall?: boolean }) {
 function Keys({ studio, control, className, style }: { studio: StudioView['studio']; control: DeskControl; className?: string; style?: React.CSSProperties }) {
   const { mix } = control.desk
   return (
-    <div role="group" aria-label="한 번에 맞추기" style={style} className={cn('flex', className)}>
+    <div role="group" aria-label="녹음 목적별 추천 구성" style={style} className={cn('flex', className)}>
       {studio.presets.map((preset) => {
         const on = Object.entries(preset.mix).every(([key, value]) => mix[key as keyof typeof mix] === value) && control.desk.room?.slug === (preset.room || control.desk.room?.slug)
         return (
@@ -119,6 +131,7 @@ function TallDesk({ view: { studio }, control, calendar, scale }: Props & { scal
   const body = <img src={photo.url} width={photo.width} height={photo.height} alt="" fetchPriority="high" className="absolute inset-x-0 bottom-0 max-w-none" style={{ width: '100%', height: `${10000 / rest}%` }} />
   return (
     <div className="desk:hidden">
+      <Keys studio={studio} control={control} className="h-16 gap-2 px-4 py-2 text-label" />
       <div className="[container-type:inline-size]">
         <div className="relative aspect-[4/5] text-[clamp(0.625rem,3.05cqw,1.375rem)]">
           <img src={photo.url} width={photo.width} height={photo.height} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
@@ -132,12 +145,14 @@ function TallDesk({ view: { studio }, control, calendar, scale }: Props & { scal
       </div>
       {/* 넘기는 단추 두 개(44px)가 사진 아래에 놓인다. */}
       <div className="pt-11">
-        <Keys studio={studio} control={control} className="h-16 gap-2 px-4 pt-4 text-label" />
-        <div className="flex items-center gap-4 px-4 pt-4 pb-5">
-          {desk.room ? (
+        <div className="flex items-center gap-3 px-4 pt-3 pb-4">
+          {desk.room && desk.price ? (
             <>
-              <p className="min-w-0 flex-1 text-body font-semibold">{desk.room.name}, {lengthLabel(desk.mix.minutes)}<span className="mt-0.5 block truncate text-label font-normal text-soft-foreground">{openingText(desk.opening, calendar) ?? '\u00a0'}</span></p>
-              <Link href={reserveHref(desk)} className={cn(orange, 'h-12 shrink-0 px-6 text-body')}>이대로 예약</Link>
+              <div className="min-w-0 flex-1">
+                <p className="mb-1 text-body font-semibold">{desk.room.name} · {lengthLabel(desk.mix.minutes)}</p>
+                <Cost price={desk.price} />
+              </div>
+              <Link href={reserveHref(desk)} className={cn(orange, 'h-12 shrink-0 px-4 text-body')}>날짜·시간 선택</Link>
             </>
           ) : <Repair control={control} />}
         </div>

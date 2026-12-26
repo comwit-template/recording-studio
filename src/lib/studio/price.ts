@@ -30,7 +30,7 @@ export function quote(studio: Studio, room: Room, { day, mix }: Order): Quote {
   const time = lengthLabel(mix.minutes)
   const lines: QuoteLine[] = [{ label: room.name, detail: `${won(hourly)} × ${time}`, amount: forHours(hourly, mix.minutes) }]
   const over = Math.max(0, mix.people - room.basePeople)
-  if (over && room.extraPrice) lines.push({ label: `사람 추가 ${over}명`, detail: `${won(room.extraPrice)} × ${over}명 × ${time}`, amount: forHours(room.extraPrice * over, mix.minutes) })
+  if (over && room.extraPrice) lines.push({ label: `추가 인원 ${over}명`, detail: `${won(room.extraPrice)} × ${over}명 × ${time}`, amount: forHours(room.extraPrice * over, mix.minutes) })
   const mics = Math.max(0, mix.mics - room.includedMics)
   if (mics && mic.price) lines.push({ label: `마이크 추가 ${mics}대`, detail: `${won(mic.price)} × ${mics}대`, amount: mic.price * mics })
   if (mix.cameras && camera.price) lines.push({ label: `카메라 ${mix.cameras}대`, detail: `${won(camera.price)} × ${mix.cameras}대`, amount: camera.price * mix.cameras })
@@ -38,7 +38,13 @@ export function quote(studio: Studio, room: Room, { day, mix }: Order): Quote {
   for (const [label, { name, price, per }] of picked) {
     if (!price) continue
     const byHour = per === 'hour'
-    lines.push({ label: `${label} ${name}`, detail: byHour ? `${won(price)} × ${time}` : '한 번', amount: byHour ? forHours(price, mix.minutes) : price })
+    lines.push({ label: `${label} ${name}`, detail: byHour ? `${won(price)} × ${time}` : '1회', amount: byHour ? forHours(price, mix.minutes) : price })
   }
   return { lines, total: lines.reduce((sum, { amount }) => sum + amount, 0) }
+}
+
+/** 첫 항목은 기본 대관료, 나머지는 인원·장비·서비스 추가 요금이다. */
+export function splitQuote({ lines, total }: Quote) {
+  const rent = lines[0].amount
+  return { rent, extras: total - rent }
 }

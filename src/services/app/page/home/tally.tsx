@@ -14,7 +14,7 @@ export function Tally({ control: { desk } }: { control: DeskControl }) {
             <dt className="text-label text-soft-foreground">{label}<span className="num ml-2 text-caption text-muted-foreground sm:hidden">{detail}</span></dt>
             <dd className="num text-body font-semibold sm:mt-0.5">{won(amount)}<span className="ml-2 text-caption font-medium text-muted-foreground max-sm:hidden">{detail}</span></dd>
           </div>
-        )) : <div className="flex min-h-12 items-center"><dt className="text-body text-soft-foreground">맞는 방에 불이 켜지면 내역이 나와요.</dt><dd className="sr-only">총액 없음</dd></div>}
+        )) : <div className="flex min-h-12 items-center"><dt className="text-body text-soft-foreground">인원이나 장비 수를 조정하면 요금을 확인할 수 있습니다.</dt><dd className="sr-only">총액 없음</dd></div>}
       </dl>
     </section>
   )

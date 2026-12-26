@@ -20,7 +20,7 @@ export function People({ studio: { scenes, presets }, onApply }: { studio: Studi
               <Photo image={image} alt="" sizes="(min-width: 768px) 25vw, 74vw" className="aspect-[4/5] w-full rounded-control" />
               <p className="mt-4 text-title-md font-semibold">{name}</p>
               <p className="mt-1 text-body text-pretty text-soft-foreground">{text}</p>
-              <p className="mt-auto pt-2">{found ? <Button type="button" variant="plain" size="none" onClick={() => onApply(found)} className={textLink}>이대로 손잡이 맞추기</Button> : <Link href="/price" className={textLink}>여러 시간 요금 보기</Link>}</p>
+              <p className="mt-auto pt-2">{found ? <Button type="button" variant="plain" size="none" onClick={() => onApply(found)} className={textLink}>추천 구성으로 견적 보기</Button> : <Link href="/price" className={textLink}>시간별 요금 보기</Link>}</p>
             </li>
           )
         })}

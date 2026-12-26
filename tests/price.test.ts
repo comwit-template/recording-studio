@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fileDays, fileRows, orderProblem, quote, type Mix, type Room } from '@/lib/studio'
+import { fileDays, fileRows, orderProblem, quote, splitQuote, type Mix, type Room } from '@/lib/studio'
 import { plain, studioFixture } from './studio-fixture'
 
 const { studio } = studioFixture
@@ -12,6 +12,9 @@ const amounts = (room: Room, change: Partial<Mix> = {}, day: string | null = mon
 }
 
 describe('총액', () => {
+  it('추가 비용이 없으면 대관료와 총액이 같다', () => {
+    expect(splitQuote(quote(studio, big, { day: monday, mix: plain }))).toEqual({ rent: 120000, extras: 0 })
+  })
   it('한 시간 요금에 시간을 곱한다', () => {
     expect(amounts(big)).toEqual([120000, 120000])
     expect(amounts(big, { minutes: 300 })).toEqual([300000, 300000])
@@ -45,14 +48,15 @@ describe('총액', () => {
     const { lines, total } = quote(studio, big, { day: saturday, mix: { people: 6, minutes: 180, mics: 4, cameras: 1, engineer: '내내', edit: '다듬기', keep: '길게' } })
     expect(lines).toEqual([
       { label: '큰방', detail: '80,000원 × 3시간', amount: 240000 },
-      { label: '사람 추가 2명', detail: '5,000원 × 2명 × 3시간', amount: 30000 },
+      { label: '추가 인원 2명', detail: '5,000원 × 2명 × 3시간', amount: 30000 },
       { label: '마이크 추가 2대', detail: '10,000원 × 2대', amount: 20000 },
       { label: '카메라 1대', detail: '20,000원 × 1대', amount: 20000 },
       { label: '엔지니어 내내', detail: '40,000원 × 3시간', amount: 120000 },
       { label: '편집 다듬기', detail: '25,000원 × 3시간', amount: 75000 },
-      { label: '보관 길게', detail: '한 번', amount: 10000 },
+      { label: '보관 길게', detail: '1회', amount: 10000 },
     ])
     expect(total).toBe(515000)
+    expect(splitQuote({ lines, total })).toEqual({ rent: 240000, extras: 275000 })
   })
 })
 
@@ -76,8 +80,8 @@ describe('파일을 보내고 지우는 날', () => {
   })
   it('예약에 날짜를 글로 남긴다', () => {
     expect(fileRows(studio, { edit: '원본', keep: '짧게' }, '2026-12-28')).toEqual([
-      { label: '파일 보내는 날', value: '12월 29일 (화)' },
-      { label: '파일 보관', value: '1월 5일 (화)까지, 1월 6일 (수)에 지워요' },
+      { label: '파일 발송일', value: '12월 29일 (화)' },
+      { label: '파일 보관', value: '1월 5일 (화)까지, 1월 6일 (수) 삭제' },
     ])
   })
 })

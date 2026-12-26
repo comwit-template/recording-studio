@@ -10,7 +10,7 @@ export function FileDates({ studio, days }: { studio: Studio; days: FileDays | n
   return (
     <section className={cn(container, 'pt-24 pb-24 md:pt-40 md:pb-40')}>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-        <h2 className={cn(sectionTitle, 'max-w-xl')}>파일은 이날 보내고, 이날 지워요</h2>
+        <h2 className={cn(sectionTitle, 'max-w-xl')}>녹음 파일 발송·삭제 일정</h2>
         <Link href="/files" className={textLink}>파일 받는 방법</Link>
       </div>
       <div className="mt-10 min-h-60 sm:min-h-40 md:mt-14">{days ? <FileLine days={days} /> : null}</div>

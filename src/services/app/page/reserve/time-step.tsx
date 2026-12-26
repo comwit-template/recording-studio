@@ -21,16 +21,16 @@ export function TimeStep({ draft }: { draft: Draft }) {
   const time = lengthLabel(mix.minutes)
   return (
     <>
-      <h1 className={pageTitle}>언제 오시나요?</h1>
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 text-body text-soft-foreground"><span>{room.name}, {time}</span><Button type="button" variant="plain" size="none" className={textLink} onClick={() => go({ step: 'mix' }, 'push')}>손잡이 다시 맞추기</Button></p>
+      <h1 className={pageTitle}>날짜·시간 선택</h1>
+      <p className="mt-3 flex flex-wrap items-center gap-x-4 text-body text-soft-foreground"><span>{room.name}, {time}</span><Button type="button" variant="plain" size="none" className={textLink} onClick={() => go({ step: 'mix' }, 'push')}>녹음실·옵션 변경</Button></p>
       <div className="mt-6 grid gap-10 xl:grid-cols-[1.1fr_1fr] xl:gap-14">
         {days ? <RentCalendar key={room.id} days={days} value={day} onChange={(next) => go({ day: next, at: null })} /> : <Skeleton className="h-[26rem] w-full" />}
         <div aria-live="polite">
           {day ? (
             <>
-              <h2 className="flex min-h-11 items-center text-title-md font-semibold">{dayLabel(day)}, 몇 시에 시작할까요?</h2>
-              {asked ? null : <p className="text-label text-muted-foreground">가장 가까운 빈 날이에요. 달력에서 바꿀 수 있어요.</p>}
-              {picked !== null && start === null ? <p className="text-label text-destructive">{clock(picked)}에는 {time}을 이어서 쓸 수 없어요. 다른 시각을 골라 주세요.</p> : null}
+              <h2 className="flex min-h-11 items-center text-title-md font-semibold">{dayLabel(day)} 시작 시간</h2>
+              {asked ? null : <p className="text-label text-muted-foreground">예약 가능한 가장 빠른 날짜입니다.</p>}
+              {picked !== null && start === null ? <p className="text-label text-destructive">{clock(picked)}부터 {time} 연속 이용은 어렵습니다. 다른 시작 시간을 선택해 주세요.</p> : null}
               <div className="mt-4 space-y-6">
                 {PARTS.map(({ name, from, to }) => {
                   const list = starts.filter((one) => one >= from && one < to)
@@ -52,7 +52,7 @@ export function TimeStep({ draft }: { draft: Draft }) {
             </>
           ) : (
             <p className="text-body text-muted-foreground xl:pt-3">
-              {askedDay ? `${dayLabel(askedDay.day)}은 ${askedDay.state === 'away' ? `${room.name}에 ${time} 이어서 빈 때가 없어요` : askedDay.state === 'closed' ? '쉬는 날이에요' : `${DAY_NOTE[askedDay.state]}이에요`}. 다른 날을 골라 주세요.` : days ? `${time} 이어서 빈 날이 없어요. 시간 손잡이를 내려 보세요.` : ''}
+              {askedDay ? `${dayLabel(askedDay.day)} · ${askedDay.state === 'away' ? `${room.name} ${time} 연속 이용 불가` : askedDay.state === 'closed' ? '휴무' : DAY_NOTE[askedDay.state]}. 다른 날짜를 선택해 주세요.` : days ? `${time} 연속 이용 가능한 날짜가 없습니다. 이용 시간을 줄이거나 다른 방을 선택해 주세요.` : ''}
             </p>
           )}
         </div>

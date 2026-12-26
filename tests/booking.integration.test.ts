@@ -226,7 +226,7 @@ describe('총액은 서버가 다시 계산한다', () => {
   })
   it('맞춘 것과 파일을 지우는 날을 예약에 남기고, 보관 기간을 바꿔도 약속한 날은 그대로다', async () => {
     const made = await book('big', '10:00', { mics: 3, edit: '다듬기', keep: '길게' })
-    expect(made.answers.slice(0, 6)).toEqual([{ label: '마이크', value: '3대' }, { label: '카메라', value: '없음' }, { label: '엔지니어', value: '없음' }, { label: '편집', value: '다듬기' }, { label: '파일 보내는 날', value: dayLabel(day(6)) }, { label: '파일 보관', value: `${dayLabel(day(36))}까지, ${dayLabel(day(37))}에 지워요` }])
+    expect(made.answers.slice(0, 6)).toEqual([{ label: '마이크', value: '3대' }, { label: '카메라', value: '없음' }, { label: '엔지니어', value: '없음' }, { label: '편집', value: '다듬기' }, { label: '파일 발송일', value: dayLabel(day(6)) }, { label: '파일 보관', value: `${dayLabel(day(36))}까지, ${dayLabel(day(37))} 삭제` }])
     await editStudio(({ channels }) => ({ channels: { ...channels, keep: channels.keep.map((step) => ({ ...step, days: 1 })) } }))
     expect((await adminBooking.find(made.id))!.answers).toEqual(made.answers)
   })
