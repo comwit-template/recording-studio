@@ -21,8 +21,8 @@ export const WIDE = {
   photo: { url: '/console/body-wide.webp', width: 2560, height: 1440 },
   name: { left: 3.2, top: 9.6, width: 30.5, height: 13.4 },
   keys: { left: 3.2, top: 25.2, width: 30.5, height: 6.3 },
-  glass: { left: 37, top: 10, width: 59.8, height: 21.5 },
-  bank: { tape: [36, 40.6], slot: [46, 86.5], value: [90, 95.5], width: 9.7, centers: [8.8, 18.5, 28.2, 37.9, 47.6, 57.3, 67, 78.6] } satisfies Bank,
+  glass: { left: 37, top: 9.78, width: 60.17, height: 22.07 },
+  bank: { tape: [36, 40.6], slot: [45.99, 86.31], value: [90, 95.5], width: 9.7, centers: [8.79, 18.54, 28.21, 37.96, 47.63, 57.33, 67.08, 78.67] } satisfies Bank,
   /** 총액의 글과 예약 단추 */
   side: { left: 83, top: 45, width: 13.8, height: 42.5 },
 } as const
@@ -35,9 +35,9 @@ export const TALL = {
   photo: { url: '/console/body-tall.webp', width: 1280, height: 1600 },
   name: { left: 4, top: 2.2, width: 58, height: 10.4 },
   total: { left: 60, top: 2.2, width: 36, height: 10.4 },
-  glass: { left: 4, top: 14.6, width: 92, height: 17.6 },
+  glass: { left: 4.17, top: 14.47, width: 92.08, height: 18 },
   fold: 34,
-  bank: { tape: [35.4, 41], slot: [47, 86], value: [90.4, 96.6], width: 23, centers: [17.3, 40.3, 63.3, 86.3] } satisfies Bank,
+  bank: { tape: [35.4, 41], slot: [47.47, 85.6], value: [90.4, 96.6], width: 23, centers: [17.29, 40.21, 63.04, 84.21] } satisfies Bank,
 } as const
 
 /** 사진 없이 놓는 손잡이판(예약, 요금). 값의 뜻은 같고 판의 왼쪽 위에서 잰다. */
@@ -47,6 +47,6 @@ export const PLAIN: { wide: Bank; tall: Bank } = {
 }
 
 /** 손잡이 뚜껑 사진(위에서 본 흰 뚜껑, 배경 없음). 있으면 그 위에 색만 입히고, null 이면 화면에서 그린다. */
-export const CAP_PHOTO: string | null = null
+export const CAP_PHOTO: string | null = '/console/cap.webp'
 export const percent = (value: number) => `${Math.round(value * 1000) / 1000}%`
 export const box = ({ left, top, width, height }: { left: number; top: number; width: number; height: number }) => ({ left: percent(left), top: percent(top), width: percent(width), height: percent(height) })
